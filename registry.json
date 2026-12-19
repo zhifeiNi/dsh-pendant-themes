@@ -1,0 +1,24 @@
+{
+  "specVersion": "1.0",
+  "name": "DSH 官方模型挂件主题库",
+  "author": "official",
+  "updatedAt": "2026-12-19",
+  "packs": [
+    {
+      "packId": "starter-pack",
+      "packName": "官方入门精选包",
+      "version": "1.0.0",
+      "author": "官方出品",
+      "icon": "🎀",
+      "count": 2,
+      "description": "包含春樱晴天娃娃与奶油云朵铃铛两款轻量原创动效挂件，适合作为官方主题库入门体验。",
+      "tags": [
+        "官方",
+        "原创",
+        "轻量"
+      ],
+      "updatedAt": "2026-12-19",
+      "downloadUrl": "packs/starter-pack.pendant.json"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+# 🎀 DSH 模型小挂件 · 官方开源主题库（`dsh-pendant-themes`）
+
+本仓库专门用于托管 **DeepSeek Harness 模型小挂件插件（`dsh-model-pendant`）** 的官方及社区开源挂件主题包（`.pendant.json`），**不包含插件本体源码**。
+
+---
+
+## 🚀 用户如何使用（自动检测上新 + 在线预览 + 一键安装）
+
+1. 打开 DeepSeek Harness → 左侧边栏进入 **`模型挂件`** → 点击顶部 **`📦 主题包`** → 切换到 **`🌐 官方主题库`**。
+2. 在「仓库源」输入框粘贴本仓库的 `registry.json` Raw 地址，点击 **`+ 添加仓库源`**：
+   - **国内推荐（Gitee）**：
+     `https://gitee.com/nizhifei-gitee/dsh-pendant-themes/raw/main/registry.json`
+   - **海外 / 备用（GitHub）**：
+     `https://raw.githubusercontent.com/zhifeiNi/dsh-pendant-themes/main/registry.json`
+   > 建议把国内源和 GitHub 源都加上，插件支持多源自动容灾；之后有新主题包或版本更新时，顶部 `📦 主题包` 会自动亮起上新提示。
+3. 点击任意主题包的 **`👁 在线预览`** 查看全部挂件实景效果，满意后点击 **`⬇️ 一键安装`** 即可离线永久使用。
+
+---
+
+## 📁 仓库结构
+
+```text
+dsh-pendant-themes/
+├── registry.json                # 插件读取的总索引清单（由 scripts/build-registry.mjs 自动生成）
+├── README.md                    # 仓库说明与订阅指引
+├── THEME_PACK_SPEC.md           # 主题包开发与投稿规范 v1.0
+├── packs/                       # 所有标准主题包（*.pendant.json）
+│   └── starter-pack.pendant.json
+└── scripts/
+    ├── validate-packs.mjs       # 零依赖校验脚本：检查格式、尺寸、安全性
+    └── build-registry.mjs       # 零依赖生成脚本：自动汇总 packs/ 更新 registry.json
+```
+
+---
+
+## 🛠️ 官方维护 / 发新主题包流程
+
+每次新增或更新主题包，只需 3 步：
+
+1. 将制作好的主题包文件放入 `packs/<packId>.pendant.json`（升级旧包时递增包内 `"version"`，例如 `"1.0.0"` → `"1.1.0"`）。
+2. 运行校验并自动更新索引清单：
+   ```bash
+   node scripts/validate-packs.mjs
+   node scripts/build-registry.mjs
+   ```
+3. `git add . && git commit -m "feat: add new pendant pack" && git push` 推送到 GitHub / Gitee，所有用户端即可自动收到上新红点！
+
+---
+
+## 🤝 欢迎社区投稿
+
+欢迎画师、设计师与开发者提交原创挂件主题包 PR！提交前请先阅读 [THEME_PACK_SPEC.md](./THEME_PACK_SPEC.md)，并确保本地执行 `node scripts/validate-packs.mjs` 全部通过（0 错误）。

@@ -1,0 +1,12 @@
+{
+  "name": "dsh-pendant-themes",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "DeepSeek Harness 模型小挂件（dsh-model-pendant）官方开源主题包仓库",
+  "scripts": {
+    "validate": "node scripts/validate-packs.mjs",
+    "build": "node scripts/build-registry.mjs",
+    "check": "node scripts/validate-packs.mjs && node scripts/build-registry.mjs --check"
+  }
+}
