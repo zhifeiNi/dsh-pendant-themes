@@ -5,6 +5,23 @@
   "updatedAt": "2026-12-19",
   "packs": [
     {
+      "packId": "lion-dance-cny-chime",
+      "packName": "醒狮萌猫新春大挂饰",
+      "version": "1.0.0",
+      "author": "官方出品",
+      "icon": "🦁",
+      "count": 1,
+      "description": "云纹蝴蝶结铃铛横批 + 福气满满/好运连连对联 + 醒狮萌猫抱福鼓 + 铜钱宫灯锦鲤元宝新春大挂饰。",
+      "tags": [
+        "官方",
+        "新春",
+        "醒狮",
+        "动效"
+      ],
+      "updatedAt": "2026-12-19",
+      "downloadUrl": "packs/lion-dance-cny-chime.pendant.json"
+    },
+    {
       "packId": "original-flagship-v3",
       "packName": "原创旗舰 V3 主题包",
       "version": "1.0.0",

@@ -20,10 +20,11 @@
 ## 📦 已收录主题包清单
 
 <!-- PACKS_TABLE:START -->
-> 共收录 **2** 个主题包、**7** 款挂件（由 `scripts/build-registry.mjs` 自动同步，无需手改）
+> 共收录 **3** 个主题包、**8** 款挂件（由 `scripts/build-registry.mjs` 自动同步，无需手改）
 
 | 主题包 | 版本 | 挂件数 | 标签 | 更新日期 | 文件路径 |
 | :--- | :---: | :---: | :--- | :---: | :--- |
+| 🦁 **醒狮萌猫新春大挂饰** | `v1.0.0` | 1 款 | `官方` `新春` `醒狮` `动效` | 2026-12-19 | [`packs/lion-dance-cny-chime.pendant.json`](./packs/lion-dance-cny-chime.pendant.json) |
 | ✨ **原创旗舰 V3 主题包** | `v1.0.0` | 5 款 | `官方` `旗舰` `原创` `动效` | 2026-12-19 | [`packs/original-flagship-v3.pendant.json`](./packs/original-flagship-v3.pendant.json) |
 | 🎀 **官方入门精选包** | `v1.0.0` | 2 款 | `官方` `原创` `轻量` | 2026-12-19 | [`packs/starter-pack.pendant.json`](./packs/starter-pack.pendant.json) |
 <!-- PACKS_TABLE:END -->
