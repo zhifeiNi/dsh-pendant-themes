@@ -39,7 +39,6 @@ dsh-pendant-themes/
 ├── registry.json                # 插件读取的总索引清单（由 scripts/build-registry.mjs 自动生成）
 ├── README.md                    # 仓库说明、订阅指引与自动同步的主题包清单表
 ├── THEME_PACK_SPEC.md           # 主题包开发与投稿规范 v1.0
-├── 一键发版推送.bat              # 双击自动校验、更新清单并同步推送 Gitee + GitHub
 ├── packs/                       # 所有标准主题包（支持任意子目录分类）
 │   ├── original-flagship-v3.pendant.json
 │   └── starter-pack.pendant.json
