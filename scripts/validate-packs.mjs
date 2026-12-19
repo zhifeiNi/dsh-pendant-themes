@@ -6,7 +6,7 @@
  *   node scripts/validate-packs.mjs packs/my-pack.pendant.json
  */
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
-import { basename, dirname, join, resolve } from 'node:path'
+import { basename, dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
@@ -20,6 +20,24 @@ const VALID_BASES = new Set(['minimal-text', 'doodle-text', 'enamel', 'acrylic',
 const VALID_ORNAMENTS = new Set(['none', 'christmas', 'windchime', 'moon-stars', 'sakura', 'snow', 'ribbon', 'cat'])
 const MAX_PACK_BYTES = 2 * 1024 * 1024
 const MAX_SVG_BYTES = 65536
+
+export function collectPackFiles(dir = PACKS_DIR) {
+  if (!existsSync(dir)) return []
+  const results = []
+  const walk = (cur) => {
+    const entries = readdirSync(cur, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))
+    for (const ent of entries) {
+      const full = join(cur, ent.name)
+      if (ent.isDirectory()) {
+        walk(full)
+      } else if (ent.isFile() && ent.name.endsWith('.json')) {
+        results.push(full)
+      }
+    }
+  }
+  walk(dir)
+  return results
+}
 
 export function validatePackFile(filePath, globalThemeIds = new Set()) {
   const errors = []
@@ -160,12 +178,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const cliArgs = process.argv.slice(2)
   const files = cliArgs.length > 0
     ? cliArgs.map((p) => resolve(p))
-    : existsSync(PACKS_DIR)
-      ? readdirSync(PACKS_DIR)
-          .filter((f) => f.endsWith('.json'))
-          .sort()
-          .map((f) => join(PACKS_DIR, f))
-      : []
+    : collectPackFiles(PACKS_DIR)
 
   if (files.length === 0) {
     console.error('❌ 未在 packs/ 目录找到任何主题包文件')
@@ -173,12 +186,20 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   }
 
   const globalIds = new Set()
+  const globalPackIds = new Set()
   let hasError = false
   let totalThemes = 0
 
   for (const file of files) {
     const res = validatePackFile(file, globalIds)
-    const rel = basename(file)
+    const rel = relative(ROOT, file).replace(/\\/g, '/')
+    if (res.data?.packId) {
+      if (globalPackIds.has(res.data.packId)) {
+        res.ok = false
+        res.errors.push(`存在重复的 packId "${res.data.packId}"，不同子目录的主题包 packId 也必须全局唯一`)
+      }
+      globalPackIds.add(res.data.packId)
+    }
     if (res.ok) {
       totalThemes += res.data.themes.length
       console.log(`✓ ${rel} (${res.data.packName} v${res.data.version}, ${res.data.themes.length} 款挂件)`)

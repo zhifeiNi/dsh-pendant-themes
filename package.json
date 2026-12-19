@@ -7,6 +7,7 @@
   "scripts": {
     "validate": "node scripts/validate-packs.mjs",
     "build": "node scripts/build-registry.mjs",
-    "check": "node scripts/validate-packs.mjs && node scripts/build-registry.mjs --check"
+    "check": "node scripts/validate-packs.mjs && node scripts/build-registry.mjs --check",
+    "publish-packs": "node scripts/publish.mjs"
   }
 }
