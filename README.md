@@ -24,9 +24,9 @@
 
 | 主题包 | 版本 | 挂件数 | 标签 | 更新日期 | 文件路径 |
 | :--- | :---: | :---: | :--- | :---: | :--- |
-| 🦁 **醒狮萌猫新春大挂饰** | `v1.0.0` | 1 款 | `官方` `新春` `醒狮` `动效` | 2026-12-19 | [`packs/lion-dance-cny-chime.pendant.json`](./packs/lion-dance-cny-chime.pendant.json) |
-| ✨ **原创旗舰 V3 主题包** | `v1.0.0` | 5 款 | `官方` `旗舰` `原创` `动效` | 2026-12-19 | [`packs/original-flagship-v3.pendant.json`](./packs/original-flagship-v3.pendant.json) |
-| 🎀 **官方入门精选包** | `v1.0.0` | 2 款 | `官方` `原创` `轻量` | 2026-12-19 | [`packs/starter-pack.pendant.json`](./packs/starter-pack.pendant.json) |
+| 🦁 **醒狮萌猫新春大挂饰** | `v1.1.0` | 1 款 | `官方` `新春` `醒狮` `内嵌名牌` `动效` | 2026-12-19 | [`packs/lion-dance-cny-chime.pendant.json`](./packs/lion-dance-cny-chime.pendant.json) |
+| ✨ **原创旗舰 V3 主题包** | `v1.1.0` | 5 款 | `官方` `旗舰` `原创` `内嵌名牌` `动效` | 2026-12-19 | [`packs/original-flagship-v3.pendant.json`](./packs/original-flagship-v3.pendant.json) |
+| 🎀 **官方入门精选包** | `v1.1.0` | 2 款 | `官方` `原创` `内嵌名牌` `轻量` | 2026-12-19 | [`packs/starter-pack.pendant.json`](./packs/starter-pack.pendant.json) |
 <!-- PACKS_TABLE:END -->
 
 ---
@@ -67,4 +67,6 @@ dsh-pendant-themes/
 
 ## 🤝 欢迎社区投稿
 
-欢迎画师、设计师与开发者提交原创挂件主题包 PR！提交前请先阅读 [THEME_PACK_SPEC.md](./THEME_PACK_SPEC.md)，并确保本地执行 `node scripts/validate-packs.mjs` 全部通过（0 错误）。
+欢迎画师、设计师与开发者提交原创挂件主题包 PR！
+- 想让 AI 根据参考图直接生成合规主题包？请直接下载/复制 **[AI_CREATOR_TEMPLATE.md](./AI_CREATOR_TEMPLATE.md)**，连同参考图一起发给大模型即可。
+- 完整字段与安全规范见 [THEME_PACK_SPEC.md](./THEME_PACK_SPEC.md)，提交前请确保本地执行 `node scripts/validate-packs.mjs` 全部通过（0 错误）。

@@ -16,6 +16,7 @@ const PACKS_DIR = join(ROOT, 'packs')
 const VALID_CATEGORIES = new Set(['classic', 'illustration', 'vibe', 'seasonal'])
 const VALID_CORD_MODES = new Set(['', 'single', 'double'])
 const VALID_PHYSICS_MODES = new Set(['', 'perched'])
+const VALID_MODEL_DISPLAY = new Set(['', 'auto', 'embedded', 'none'])
 const VALID_BASES = new Set(['minimal-text', 'doodle-text', 'enamel', 'acrylic', 'omamori', 'capsule'])
 const VALID_ORNAMENTS = new Set(['none', 'christmas', 'windchime', 'moon-stars', 'sakura', 'snow', 'ribbon', 'cat'])
 const MAX_PACK_BYTES = 2 * 1024 * 1024
@@ -127,6 +128,10 @@ export function validatePackFile(filePath, globalThemeIds = new Set()) {
       errors.push(`「${label}」的 physicsMode "${t.physicsMode}" 非法（仅支持 "" / "perched"）`)
     }
 
+    if (t.modelDisplay !== undefined && !VALID_MODEL_DISPLAY.has(String(t.modelDisplay))) {
+      errors.push(`「${label}」的 modelDisplay "${t.modelDisplay}" 非法（仅支持 "" / "auto" / "embedded" / "none"）`)
+    }
+
     if (t.accent && !/^#[0-9a-fA-F]{6}$/.test(String(t.accent))) {
       warnings.push(`「${label}」的 accent "${t.accent}" 建议使用标准 6 位十六进制色值（如 #60A5FA）`)
     }
@@ -159,6 +164,11 @@ export function validatePackFile(filePath, globalThemeIds = new Set()) {
         const h = parseFloat(hMatch[1])
         if (w > 260 || h > 220) {
           warnings.push(`「${label}」的 SVG 尺寸（${w}×${h}）偏大，建议控制在 72~220 × 60~140`)
+        }
+      }
+      if (!svg.includes('{{MODEL_TITLE}}')) {
+        if (/<text\b[^>]*>[^<]*(deepseek|gemini|claude|gpt-[0-9]|qwen)[^<]*<\/text>/i.test(svg)) {
+          warnings.push(`「${label}」疑似在 <text> 中写死了模型名，建议改用 {{MODEL_TITLE}} 占位符`)
         }
       }
     } else {
